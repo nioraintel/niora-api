@@ -1,0 +1,30 @@
+# NIORA
+
+> NIORA monitors crypto catalysts at their source (new chains, exchange listings, governance votes, funding rounds and new DeFi protocols), scores each story from 1 to 99 on how early and how well confirmed it is, and reports wallet, token and contract activity on Robinhood Chain (chain ID 4663).
+
+The API is public, read-only (GET) and needs no key. Responses are JSON. Full schema: https://www.nioraintel.com/openapi.json
+
+## Endpoints
+
+- [Early catalysts](https://www.nioraintel.com/api/v1/hub/early): stories not yet covered by mainstream crypto media, highest score first. Optional `kind` (chain, listing, governance, funding, protocol) and `limit` (1 to 100, default 25).
+- [Live feed](https://www.nioraintel.com/api/v1/hub/feed): every item, newest first, including news and gossip. Optional `kind` (adds gossip, news) and `limit`.
+- [Story](https://www.nioraintel.com/api/v1/hub/story?id=ID): one story with its score breakdown, facts and write-up. `id` comes from the feed. `writeup` is null until the story's article is written.
+- [Address scan](https://www.nioraintel.com/api/v1/tracker/scan?address=0x...): report for a Robinhood Chain wallet, token or contract: risk flags, holders, deployer, funding sources and recent activity.
+- [Status](https://www.nioraintel.com/api/v1/status): Robinhood Chain block watcher status and the latest radar round.
+
+## Limits
+
+- Hub endpoints are cached for 30 seconds. The radar runs every 5 minutes, so polling more often than every 30 seconds returns the same data.
+- Address scans are limited to 10 per minute per IP. A 429 response means wait a minute.
+
+## Notes
+
+- Scores, flags and reports are rule-based readings of public data. They are not financial advice.
+- Each item includes `page`, its story page on NIORA.
+
+## Docs
+
+- [Agent Access](https://www.nioraintel.com/docs/agent-access): endpoints, examples and limits
+- [Scoring](https://www.nioraintel.com/docs/scoring): how the 1 to 99 score is calculated
+- [Bundle analyzer](https://www.nioraintel.com/docs/bundle-analyzer): how the token risk score is built
+- [Glossary](https://www.nioraintel.com/docs/glossary)
